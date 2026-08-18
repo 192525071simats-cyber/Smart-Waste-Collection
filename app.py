@@ -231,7 +231,13 @@ def analytics():
         "critical_bins": len(critical),
         "collection_required": len(critical)
     })
-
+#API HEALTH CHECK
+@app.route("/api/health")
+def health():
+    return jsonify({
+        "status": "success",
+        "message": "Smart Waste Collection API is healthy"
+    })
 
 # -----------------------------
 # RUN
