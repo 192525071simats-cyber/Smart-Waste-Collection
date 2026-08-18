@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>EcoCollect - Smart Waste Management</title>
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f3f7f4;
+
+    color: #17251d;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 240px;
+
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #103b29,
+            #0b2c1f
+        );
+
+    color: white;
+
+    padding: 25px 18px;
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px;
+
+    margin-bottom: 40px;
+}
+
+
+.logo-icon {
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 13px;
+
+    background: #42d47b;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+}
+
+
+.logo h2 {
+
+    font-size: 19px;
+
+}
+
+
+.logo p {
+
+    font-size: 11px;
+
+    color: #9ab9a7;
+
+    margin-top: 3px;
+
+}
+
+
+.menu {
+
+    list-style: none;
+
+}
+
+
+.menu li {
+
+    padding: 14px;
+
+    margin: 7px 0;
+
+    border-radius: 10px;
+
+    color: #aac6b5;
+
+    font-size: 14px;
+
+}
+
+
+.menu li.active {
+
+    background: #205d3f;
+
+    color: white;
+
+}
+
+
+.menu li:hover {
+
+    background: #205d3f;
+
+    color: white;
+
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+
+    margin-left: 240px;
+
+    padding: 28px 35px;
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 28px;
+
+}
+
+
+.header h1 {
+
+    font-size: 28px;
+
+}
+
+
+.header p {
+
+    color: #718078;
+
+    margin-top: 7px;
+
+}
+
+
+.user {
+
+    background: white;
+
+    padding: 9px 16px;
+
+    border-radius: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0,0,0,0.05);
+
+}
+
+
+.avatar {
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #42d47b;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================
+   STAT CARDS
+========================= */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.05);
+
+}
+
+
+.card-title {
+
+    color: #7b8981;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+.card-number {
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    margin-top: 8px;
+
+}
+
+
+.card-bottom {
+
+    color: #7a8980;
+
+    font-size: 12px;
+
+    margin-top: 6px;
+
+}
+
+
+.card-icon {
+
+    float: right;
+
+    font-size: 25px;
+
+}
+
+
+.green {
+
+    color: #1c9950;
+
+}
+
+
+.orange {
+
+    color: #dc9000;
+
+}
+
+
+.red {
+
+    color: #dc3c3c;
+
+}
+
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.panel {
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 23px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.05);
+
+}
+
+
+.panel-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.panel-title h2 {
+
+    font-size: 18px;
+
+}
+
+
+.live {
+
+    color: #219653;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+th {
+
+    text-align: left;
+
+    padding: 12px;
+
+    font-size: 11px;
+
+    color: #819087;
+
+    border-bottom:
+        1px solid #edf0ee;
+
+}
+
+
+td {
+
+    padding: 14px 12px;
+
+    font-size: 13px;
+
+    border-bottom:
+        1px solid #f0f2f1;
+
+}
+
+
+.badge {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+}
+
+
+.normal {
+
+    background: #e4f7eb;
+
+    color: #1f9650;
+
+}
+
+
+.warning {
+
+    background: #fff0d5;
+
+    color: #c17a00;
+
+}
+
+
+.critical {
+
+    background: #ffe2e2;
+
+    color: #d43737;
+
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress {
+
+    width: 90px;
+
+    height: 7px;
+
+    background: #edf1ee;
+
+    border-radius: 10px;
+
+    display: inline-block;
+
+    overflow: hidden;
+
+}
+
+
+.progress-bar {
+
+    height: 100%;
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================
+   ROUTE
+========================= */
+
+.route-box {
+
+    background: #edf9f1;
+
+    border-radius: 13px;
+
+    padding: 20px;
+
+}
+
+
+.route-label {
+
+    color: #21894d;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+
+}
+
+
+.route {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+
+.route-node {
+
+    background: white;
+
+    padding: 9px 12px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+.arrow {
+
+    color: #42b96f;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================
+   PREDICTIONS
+========================= */
+
+.predictions {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+}
+
+
+.prediction {
+
+    background: #f6f9f7;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+}
+
+
+.prediction h4 {
+
+    font-size: 12px;
+
+    color: #78877f;
+
+}
+
+
+.prediction strong {
+
+    display: block;
+
+    font-size: 23px;
+
+    margin: 7px 0;
+
+}
+
+
+/* =========================
+   ALERT
+========================= */
+
+.alert {
+
+    background: #fff5df;
+
+    border-left:
+        4px solid #ef4444;
+
+    border-radius: 9px;
+
+    padding: 13px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.alert strong {
+
+    font-size: 13px;
+
+}
+
+
+.alert p {
+
+    font-size: 11px;
+
+    color: #788078;
+
+    margin-top: 4px;
+
+}
+
+
+/* =========================
+   ANALYTICS
+========================= */
+
+.analytics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.analytics-card {
+
+    background: #f5f8f6;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+}
+
+
+.analytics-card span {
+
+    color: #7b8981;
+
+    font-size: 12px;
+
+}
+
+
+.analytics-card strong {
+
+    display: block;
+
+    font-size: 25px;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    text-align: center;
+
+    color: #89958e;
+
+    font-size: 11px;
+
+    padding: 25px;
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 1000px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .cards {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media(max-width: 600px) {
+
+    .main {
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .predictions {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        display: block;
+    }
+
+    .user {
+        margin-top: 15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            ♻️
+        </div>
+
+        <div>
+
+            <h2>EcoCollect</h2>
+
+            <p>Smart Waste Platform</p>
+
+        </div>
+
+    </div>
+
+
+    <ul class="menu">
+
+        <li class="active">
+            🏠 &nbsp; Dashboard
+        </li>
+
+        <li>
+            🗑️ &nbsp; Bin Monitoring
+        </li>
+
+        <li>
+            🚛 &nbsp; Collection Routes
+        </li>
+
+        <li>
+            🔮 &nbsp; Overflow Prediction
+        </li>
+
+        <li>
+            🔔 &nbsp; Notifications
+        </li>
+
+        <li>
+            📊 &nbsp; Analytics
+        </li>
+
+    </ul>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main">
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div>
+
+        <h1>
+            Smart Waste Dashboard 👋
+        </h1>
+
+        <p>
+            Monitor, predict and optimize municipal waste collection.
+        </p>
+
+    </div>
+
+
+    <div class="user">
+
+        <div class="avatar">
+            A
+        </div>
+
+        <div>
+
+            <strong>
+                Administrator
+            </strong>
+
+            <br>
+
+            <small>
+                System Manager
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CARDS
+========================= -->
+
+<div class="cards">
+
+
+<div class="card">
+
+    <span class="card-icon">
+        🗑️
+    </span>
+
+    <div class="card-title">
+        TOTAL BINS
+    </div>
+
+    <div
+        class="card-number"
+        id="total">
+        0
+    </div>
+
+    <div class="card-bottom">
+        Active monitoring
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <span class="card-icon green">
+        ✓
+    </span>
+
+    <div class="card-title">
+        NORMAL
+    </div>
+
+    <div
+        class="card-number"
+        id="normal">
+        0
+    </div>
+
+    <div class="card-bottom">
+        Operating normally
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <span class="card-icon orange">
+        ⚠️
+    </span>
+
+    <div class="card-title">
+        WARNING
+    </div>
+
+    <div
+        class="card-number"
+        id="warning">
+        0
+    </div>
+
+    <div class="card-bottom">
+        Needs attention
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <span class="card-icon red">
+        🚨
+    </span>
+
+    <div class="card-title">
+        CRITICAL
+    </div>
+
+    <div
+        class="card-number"
+        id="critical">
+        0
+    </div>
+
+    <div class="card-bottom">
+        Collection required
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     BIN + ROUTE
+========================= -->
+
+<div class="grid">
+
+
+<!-- BIN TABLE -->
+
+<section class="panel">
+
+<div class="panel-title">
+
+    <h2>
+        🗑️ Live Bin Monitoring
+    </h2>
+
+    <span class="live">
+        ● LIVE
+    </span>
+
+</div>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>BIN ID</th>
+
+<th>LOCATION</th>
+
+<th>FILL LEVEL</th>
+
+<th>STATUS</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="bins">
+
+</tbody>
+
+</table>
+
+</section>
+
+
+<!-- ROUTE -->
+
+<section class="panel">
+
+<div class="panel-title">
+
+    <h2>
+        🚛 Optimized Route
+    </h2>
+
+    <span class="live">
+        AI ROUTE
+    </span>
+
+</div>
+
+
+<div class="route-box">
+
+<div class="route-label">
+    COLLECTION PLAN
+</div>
+
+
+<div
+    class="route"
+    id="route">
+</div>
+
+</div>
+
+
+<p
+style="
+margin-top:15px;
+font-size:12px;
+color:#75827a;
+">
+
+Route is generated using critical
+bin levels.
+
+</p>
+
+</section>
+
+
+</div>
+
+
+<!-- =========================
+     PREDICTION + ALERTS
+========================= -->
+
+<div class="grid">
+
+
+<!-- PREDICTION -->
+
+<section class="panel">
+
+<div class="panel-title">
+
+<h2>
+    🔮 Overflow Prediction
+</h2>
+
+<span class="live">
+    FORECAST
+</span>
+
+</div>
+
+
+<div
+class="predictions"
+id="predictions">
+
+</div>
+
+</section>
+
+
+<!-- ALERTS -->
+
+<section class="panel">
+
+<div class="panel-title">
+
+<h2>
+    🔔 Collection Alerts
+</h2>
+
+<span class="live">
+    LIVE
+</span>
+
+</div>
+
+
+<div id="alerts">
+
+</div>
+
+</section>
+
+
+</div>
+
+
+<!-- =========================
+     ANALYTICS
+========================= -->
+
+<section class="panel">
+
+<div class="panel-title">
+
+<h2>
+    📊 Waste Analytics
+</h2>
+
+<span class="live">
+    OVERVIEW
+</span>
+
+</div>
+
+
+<div class="analytics">
+
+
+<div class="analytics-card">
+
+<span>
+    Average Fill Level
+</span>
+
+<strong id="average">
+    0%
+</strong>
+
+</div>
+
+
+<div class="analytics-card">
+
+<span>
+    Critical Bins
+</span>
+
+<strong id="criticalCount">
+    0
+</strong>
+
+</div>
+
+
+<div class="analytics-card">
+
+<span>
+    Collection Required
+</span>
+
+<strong id="collection">
+    0
+</strong>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<div class="footer">
+
+    EcoCollect Smart Waste Collection Platform
+    • IoT • Analytics • Route Optimization
+
+</div>
+
+
+</main>
+
+
+<script>
+
+/* =========================
+   LOAD STATISTICS
+========================= */
+
+async function loadStats() {
+
+    const response =
+        await fetch("/api/stats");
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "total"
+    ).textContent = data.total;
+
+    document.getElementById(
+        "normal"
+    ).textContent = data.normal;
+
+    document.getElementById(
+        "warning"
+    ).textContent = data.warning;
+
+    document.getElementById(
+        "critical"
+    ).textContent = data.critical;
+
+}
+
+
+/* =========================
+   LOAD BINS
+========================= */
+
+async function loadBins() {
+
+    const response =
+        await fetch("/api/bins");
+
+    const data =
+        await response.json();
+
+    const table =
+        document.getElementById(
+            "bins"
+        );
+
+    table.innerHTML = "";
+
+
+    data.forEach(bin => {
+
+        let statusClass =
+            bin.status.toLowerCase();
+
+
+        let progressColor =
+            "#42b96f";
+
+
+        if (bin.status === "Warning") {
+
+            progressColor =
+                "#f0a629";
+
+        }
+
+
+        if (bin.status === "Critical") {
+
+            progressColor =
+                "#e74c3c";
+
+        }
+
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>
+                <strong>
+                    ${bin.bin_id}
+                </strong>
+            </td>
+
+            <td>
+                ${bin.location}
+            </td>
+
+            <td>
+
+                ${bin.fill_level}%
+
+                <div
+                class="progress">
+
+                    <div
+                    class="progress-bar"
+                    style="
+                    width:${bin.fill_level}%;
+                    background:${progressColor};
+                    ">
+                    </div>
+
+                </div>
+
+            </td>
+
+            <td>
+
+                <span
+                class="
+                badge
+                ${statusClass}
+                ">
+
+                    ${bin.status}
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   PREDICTIONS
+========================= */
+
+async function loadPredictions() {
+
+    const response =
+        await fetch(
+            "/api/predictions"
+        );
+
+    const data =
+        await response.json();
+
+    const container =
+        document.getElementById(
+            "predictions"
+        );
+
+    container.innerHTML = "";
+
+
+    data.forEach(item => {
+
+        container.innerHTML += `
+
+        <div
+        class="prediction">
+
+            <h4>
+                ${item.bin_id}
+            </h4>
+
+            <strong>
+                ${item.predicted}%
+            </strong>
+
+            <small>
+                Current: ${item.current}%
+            </small>
+
+            <br><br>
+
+            <span
+            class="${item.risk.toLowerCase()}">
+
+                ${item.risk} RISK
+
+            </span>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   ROUTE
+========================= */
+
+async function loadRoute() {
+
+    const response =
+        await fetch(
+            "/api/routes"
+        );
+
+    const data =
+        await response.json();
+
+    const route =
+        document.getElementById(
+            "route"
+        );
+
+    route.innerHTML = "";
+
+
+    data.route.forEach(
+        (node,index) => {
+
+        route.innerHTML += `
+
+            <span
+            class="route-node">
+
+                ${node}
+
+            </span>
+
+            ${
+                index <
+                data.route.length - 1
+                ? "<span class='arrow'>→</span>"
+                : ""
+            }
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   ALERTS
+========================= */
+
+async function loadAlerts() {
+
+    const response =
+        await fetch(
+            "/api/notifications"
+        );
+
+    const data =
+        await response.json();
+
+    const container =
+        document.getElementById(
+            "alerts"
+        );
+
+    container.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        container.innerHTML =
+            "<p>No active alerts.</p>";
+
+        return;
+
+    }
+
+
+    data.forEach(alert => {
+
+        container.innerHTML += `
+
+        <div class="alert">
+
+            <strong>
+                🚨 ${alert.bin_id}
+            </strong>
+
+            <p>
+                ${alert.location}
+            </p>
+
+            <p>
+                ${alert.message}
+            </p>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   ANALYTICS
+========================= */
+
+async function loadAnalytics() {
+
+    const response =
+        await fetch(
+            "/api/analytics"
+        );
+
+    const data =
+        await response.json();
+
+
+    document.getElementById(
+        "average"
+    ).textContent =
+        data.average_fill + "%";
+
+
+    document.getElementById(
+        "criticalCount"
+    ).textContent =
+        data.critical_bins;
+
+
+    document.getElementById(
+        "collection"
+    ).textContent =
+        data.collection_required;
+
+}
+
+
+/* =========================
+   LOAD EVERYTHING
+========================= */
+
+async function loadDashboard() {
+
+    try {
+
+        await loadStats();
+
+        await loadBins();
+
+        await loadPredictions();
+
+        await loadRoute();
+
+        await loadAlerts();
+
+        await loadAnalytics();
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Dashboard error:",
+            error
+        );
+
+    }
+
+}
+
+
+loadDashboard();
+
+
+/* Refresh every 10 seconds */
+
+setInterval(
+    loadDashboard,
+    10000
+);
+
+</script>
+
+
+</body>
+
+</html>
